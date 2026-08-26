@@ -1,0 +1,340 @@
+stack_array.c
+
+#include <stdio.h>
+int isEmpty(n){
+    return (n==0);
+}
+int lim;
+int isFull(int len){
+    return (len==lim);
+}
+int pop(int stack[],int n){
+    if (isEmpty(n)){
+        printf("STACK UNDERFLOW\n");
+        return -1;
+    }
+    n--;
+    printf("Popped value:%d\n",stack[n]);
+    return n;
+}
+int push(int stack[],int n,int val){
+    stack[n++]=val;
+    return n;
+}
+void disp(int a[],int n){
+    printf("STACK:");
+    if (isEmpty(n)){
+        printf("Empty");
+    }
+    else{
+            for (int i=0;i<n;i++){
+                printf("%d ",a[i]);
+                }
+    }
+    printf("\n");
+}
+int main(){
+    int n,flag=1,temp,len=0,stack[100],ptemp;
+    printf("Enter the limit of the STACK:");
+    scanf("%d",&lim);
+    while(flag){
+        printf("Enter \n1 to Push \n2 to Pop\n3 to Display\n0 to Close\n");
+        printf("Enter your option:");
+        scanf("%d",&temp);
+        if (temp==1){
+            if (isFull(len)) printf("STACK OVERFLOW\n");
+            else{
+                    printf("Enter the value to push:");
+                    scanf("%d",&ptemp);
+                    len=push(stack,len,ptemp);
+            }
+        }
+        else if(temp==2){
+                    len=pop(stack,len);
+                    if (len==-1){
+                        len=0;
+                    }
+                    printf("AFTER POPPING\n");
+                    disp(stack,len);
+        }
+        else if(temp==3){
+            disp(stack,len);
+        }
+        else if(temp==0){
+            flag=0;
+            break;
+        }
+        else{
+            printf("Enter correct value\n");
+        }
+    }
+    return 0;
+}
+
+
+queue_array.c
+
+#include <stdio.h>
+int max,rear=-1,front=-1;
+int disp(int queue[]){
+    printf("QUEUE:");
+    if (isEmpty()){
+        printf("EMPTY\n");
+        return 1;
+    }
+    for (int i=front;i<=rear;i++){
+        printf("%d ",queue[i]);
+    }
+    printf("\n");
+    return 1;
+}
+int isEmpty(){
+    return ((rear==-1));
+}
+int enqueue(int queue[],int val){
+    if (isEmpty()){
+        front=0;
+    }
+    rear=(rear+1)%max;
+    queue[rear]=val;
+    return rear;
+}
+int dequeue(int queue[]){
+    if (isEmpty()){
+        printf("Empty\n");
+        rear=-1;
+        front=-1;
+        max=0;
+        return -1;
+    }
+    printf("Dequeued element:%d\n",queue[front]);
+    front=(front+1)%max;
+    if (front==0){
+        front=-1;
+        rear=-1;
+        max=0;
+        //return -1;
+    }
+    disp(queue);
+    return front;
+}
+
+int main(){
+    int queue[100],temp,flag=1;
+    while(flag){
+        printf("Enter \n1 to Enqueue \n2 to Dequeue\n3 to Display\n0 to Close\n");
+        printf("Enter your option:");
+        scanf("%d",&temp);
+        if (temp==1){
+
+                    max++;
+                    printf("Enter the value to enqueue:");
+                    scanf("%d",&temp);
+                    rear=enqueue(queue,temp);
+
+        }
+        else if(temp==2){
+                    front=dequeue(queue);
+                    if (front==-1){
+                        continue;
+                    }
+                    //printf("AFTER DEQUEUE\n");
+                    //disp(queue);
+        }
+        else if(temp==3){
+            flag=disp(queue);
+        }
+        else if(temp==0){
+            flag=0;
+            break;
+        }
+        else{
+            printf("Enter correct value\n");
+        }
+    }
+}
+
+
+queue_ll.c
+
+#include <stdio.h>
+#include <malloc.h>
+struct node{
+    int data;
+    struct node *next;
+};
+
+void disp(struct node *head){
+    struct node *temp;
+    temp=head;
+    if (head==NULL) printf("Empty\n");
+    while(temp!=NULL){
+            printf("%d ",temp->data);
+            temp=temp->next;
+    }
+    printf("\n");
+}
+struct node* insert(struct node *head,int val){
+    struct node *r,*temp;
+    r=(struct node*)malloc(sizeof(struct node));
+    r->data=val;
+    r->next=NULL;
+    if (head==NULL){
+        return r;
+    }
+    temp=head;
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next=r;
+    return head;
+}
+struct node *pop(struct node *head,int val){
+    struct node *r,*temp;
+    int count=0;
+    temp=head;
+    printf("Popped Element:%d\n",temp->data);
+    temp=temp->next;
+    return temp;
+}
+int main(){
+    struct node *head=NULL;
+    int queue[100],temp,flag=1;
+    while(flag){
+        printf("Enter \n1 to Enqueue \n2 to Dequeue\n3 to Display\n0 to Close\n");
+        printf("Enter your option:");
+        scanf("%d",&temp);
+        if (temp==1){
+
+                    //max++;
+                    printf("Enter the value to enqueue:");
+                    scanf("%d",&temp);
+                    head=insert(head,temp);
+
+        }
+        else if(temp==2){
+                    head=pop(head,0);
+
+                    //printf("AFTER DEQUEUE\n");
+                    //disp(queue);
+        }
+        else if(temp==3){
+            disp(head);
+        }
+        else if(temp==0){
+            flag=0;
+            break;
+        }
+        else{
+            printf("Enter correct value\n");
+        }
+    }
+}
+
+
+stack_ll.c
+
+#include <stdio.h>
+int lim,len=0;
+struct node{
+    int data;
+    struct node *next;
+};
+int isEmpty(len){
+    return (len==0);
+}
+int isFull(int len){
+    return (len==lim);
+}
+//Display
+void disp(struct node *head){
+    struct node *temp;
+    temp=head;
+    if (temp==NULL) printf("EMPTY\n");
+    while(temp!=NULL){
+            printf("%d ",temp->data);
+            temp=temp->next;
+    }
+    printf("\n");
+}
+struct node* insert(struct node *head,int val){
+    int count=1;
+    struct node *r,*temp;
+    r=(struct node*)malloc(sizeof(struct node));
+    r->data=val;
+    r->next=NULL;
+    if (head==NULL){
+        return r;
+    }
+    temp=head;
+    /*if (count==p){
+        r->next=temp;;
+        head=r;
+        return head;
+    }*/
+    while(temp->next!=NULL && count<len){
+        temp=temp->next;
+        count++;
+    }
+    r->next=temp->next;
+    temp->next=r;
+    return head;
+}
+struct node *pop(struct node *head){
+    struct node *temp;
+    int count=0;
+    temp=head;
+    while(temp->next!=NULL && count<len){
+        temp=temp->next;
+        count++;
+    }
+    temp->next=temp->next->next;
+    return head;
+}
+int main(){
+    struct node *head;
+    int flag=1,temp,len=0,ptemp;
+    head=NULL;
+    printf("Enter the limit of the STACK:");
+    scanf("%d",&lim);
+    while(flag){
+        printf("Enter \n1 to Push \n2 to Pop\n3 to Display\n0 to Close\n");
+        printf("Enter your option:");
+        scanf("%d",&temp);
+        if (temp==1){
+            if (isFull(len)) printf("STACK OVERFLOW\n");
+            else{
+                    printf("Enter the value to push:");
+                    scanf("%d",&ptemp);
+                    head=insert(head,ptemp);
+                    len++;
+            }
+        }
+        else if(temp==2){
+                if (isEmpty(len)){
+                    printf("Empty\n");
+                    continue;
+                }
+                if (len==1){
+                    printf("Popped value:%d\n",head->data);
+                    head=NULL;
+                    continue;
+                }
+                    head=pop(head);
+                    len--;
+                    printf("AFTER POPPING\n");
+                    disp(head);
+        }
+        else if(temp==3){
+            disp(head);
+        }
+        else if(temp==0){
+            flag=0;
+            break;
+        }
+        else{
+            printf("Enter correct value\n");
+        }
+    }
+    return 0;
+}
